@@ -4,6 +4,11 @@ Stdlib-only PNG renderer (the grader has no Pillow): draws the patch with
 scanline/stamp primitives on a 2048x2048 supersampled canvas, box-downsamples
 to 1024x1024, and encodes PNG with zlib+struct. Writes /output/entry.png
 (or argv[1] if given).
+
+Design: pale-gold crescent moon over a teal visor-eye pill on a navy disc,
+dashed orbit with a gold satellite, 60-tick instrument dial in the gold rim,
+and stroke-font lettering (NIGHT SHIFT / OPERATOR 03:00) drawn at 2x so it
+stays crisp at patch size.
 """
 import math
 import os
@@ -11,8 +16,8 @@ import struct
 import sys
 import zlib
 
-S = 2048            # supersample canvas
-OUT = 1024
+S = 2048            # supersample canvas (2x, for crisp edges + lettering)
+OUT = 1024          # final entry size: 1024x1024, well under the 1 MiB cap
 K = S / OUT         # scale factor for design coords (1024 space)
 
 NAVY_BG = (7, 11, 30)
